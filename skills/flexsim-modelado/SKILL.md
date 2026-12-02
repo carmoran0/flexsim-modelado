@@ -1,6 +1,6 @@
 ---
 name: "flexsim-modelado"
-description: "Escribe, amplía, corrige y verifica scripts FlexScript que construyen la escena de un modelo FlexSim (Source, Queue, Processor, Rack, cintas, operarios, carretillas, AMR, robots, suelos, paredes, muros A*) y el plano 2D coherente con la simulación: crear, colocar, conectar y configurar objetos, rutear o clasificar items, asignar operarios y transporte, automatizar escenarios y datos, y ejecutar y simular en FlexSim real con FlexSimPy. Úsalo siempre que el usuario mencione FlexSim o FlexScript, quiera «montar el modelo» o un layout por script, o cuente síntomas como items que se teletransportan, cintas mal colocadas, paquetes sin clasificar o errores como «Unknown command», «Not enough parameters», «Could not finish parsing» o «EntryTransfer has a range that extends too far», aunque no diga «script»."
+description: "Escribe, amplía, corrige y verifica scripts FlexScript que construyen la escena de un modelo FlexSim (Source, Queue, Processor, Rack, cintas, operarios, carretillas, AMR, robots, suelos, paredes, muros A*) y el plano 2D coherente con la simulación: crear, colocar, conectar y configurar objetos, rutear o clasificar items, asignar operarios y transporte, automatizar escenarios y datos, ejecutar y simular en FlexSim real con FlexSimPy, y grabar el vídeo del modelo (tomas de la vista 3D fotograma a fotograma y montaje con la voz y animaciones). Úsalo siempre que el usuario mencione FlexSim o FlexScript, quiera «montar el modelo» o un layout por script, o cuente síntomas como items que se teletransportan, cintas mal colocadas, paquetes sin clasificar o errores como «Unknown command», «Not enough parameters», «Could not finish parsing» o «EntryTransfer has a range that extends too far», aunque no diga «script», o pida grabar o montar un vídeo del modelo."
 ---
 
 # FlexSim: scripts de construcción de escena
@@ -26,6 +26,10 @@ correcto y no lo es.
 | `scripts/replicas.py` | siempre que des cifras de una simulación estocástica: N réplicas con semillas distintas, IC, réplicas necesarias y comparación pareada de escenarios (`--comparar`) |
 | `scripts/prueba_humo.py` | tras tocar los scripts del skill o en una instalación nueva: comprueba en ~30 s, en FlexSim real, que los patrones dan el comportamiento esperado y que el vigilante detecta un interbloqueo |
 | `scripts/flexhelp.py` | para consultar comandos globales en la ayuda instalada |
+| `references/video.md` | si hay que grabar el modelo para un vídeo o una presentación: cámara virtual con `viewtofile`, elegir horas con movimiento, encuadrar, clips con reloj y montaje con la voz; detalles medidos de la interfaz (ruta de la vista 3D, contador FPS, consola de script) |
+| `scripts/camara_video.py` | genera los `.fs` de la cámara virtual (instalar, previas, grabar) desde un JSON de tomas, la hoja de contacto de las previas y los clips con el reloj del modelo |
+| `scripts/actividad.py` | antes de fijar la hora de una toma: simula sin interfaz y da las ventanas con más movimiento de cada zona |
+| `scripts/montaje_video.py` | monta el vídeo por escenas: voz (o voz sintética de prueba), alineación con faster-whisper, animaciones al ritmo de la voz, tomas, fundidos y subtítulos |
 
 ## Flujo de trabajo
 
@@ -56,6 +60,9 @@ correcto y no lo es.
 5. **Entrega** con un informe honesto (abajo) y las comprobaciones visuales de patrones.md §8.
 6. **Si vuelve con un error**, búscalo en `references/errores.md`. Si es nuevo, diagnostícalo,
    corrige la causa en el generador o en el patrón (no solo en el script) y añade la fila.
+7. **Si pide un vídeo del modelo**, sigue `references/video.md`: horas con movimiento
+   (`actividad.py`), previas para encuadrar, todas las tomas en una ejecución con la interfaz
+   abierta (`camara_video.py`) y montaje con la voz (`montaje_video.py`). No grabes la pantalla.
 
 ## Reglas que más errores han evitado
 

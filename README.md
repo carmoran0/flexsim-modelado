@@ -10,7 +10,8 @@ sin repetir errores ya diagnosticados, y para verificarlos ejecutándolos en Fle
 
 Cubre: crear, colocar, conectar y configurar objetos (Source, Queue, Processor, Rack, cintas, operarios,
 carretillas, AMR, robots), suelos, paredes y muros A*, plano 2D coherente con la simulación,
-automatización de escenarios y verificación/simulación headless.
+automatización de escenarios, verificación/simulación headless y vídeo del modelo (tomas de la vista 3D
+fotograma a fotograma y montaje con la voz).
 
 ## Contenido
 
@@ -27,6 +28,10 @@ automatización de escenarios y verificación/simulación headless.
 | `skills/flexsim-modelado/scripts/generar_escena.py` | Generador de escenas con plano 2D (SVG) |
 | `skills/flexsim-modelado/scripts/flexhelp.py` | Consulta la documentación oficial de comandos |
 | `skills/flexsim-modelado/scripts/prueba_humo.py`, `replicas.py` | Prueba de humo y réplicas con FlexSimPy |
+| `skills/flexsim-modelado/references/video.md` | Grabar el modelo para un vídeo: cámara virtual, horas con movimiento, montaje con la voz |
+| `skills/flexsim-modelado/scripts/camara_video.py` | Cámara virtual: tomas de la vista 3D fotograma a fotograma y clips con el reloj del modelo |
+| `skills/flexsim-modelado/scripts/actividad.py` | Busca las horas con más movimiento de cada zona (FlexSimPy) |
+| `skills/flexsim-modelado/scripts/montaje_video.py` | Monta el vídeo: voz alineada con el guion, animaciones, tomas y subtítulos |
 | `.claude-plugin/` | Manifiestos de plugin y de marketplace |
 | `tools/empaquetar.py` | Genera `dist/flexsim-modelado.skill` |
 
@@ -48,6 +53,9 @@ Ajustes → Capacidades → Skills (o descárgalo de la sección Releases).
 
 Python 3 y FlexSim instalado (para `flexsim_check.py`, `prueba_humo.py` y `replicas.py`, que usan FlexSimPy;
 ver `skills/flexsim-modelado/references/flexsimpy.md`). El resto funciona sin FlexSim.
+
+Para el vídeo: FlexSim con interfaz (las tomas), [ffmpeg](https://ffmpeg.org/) y, para alinear la voz,
+`pip install faster-whisper` (ver `skills/flexsim-modelado/references/video.md`).
 
 ## Verificación rápida
 
