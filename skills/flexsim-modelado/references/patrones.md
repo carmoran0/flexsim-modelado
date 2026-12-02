@@ -493,3 +493,11 @@ nada. Los palés iniciales deben nacer con el valor que tendrían al llegar a la
 Antes de añadir capacidad, compara con réplicas pareadas. En el ejemplo se descartaron así un
 pulmón refrigerado y una sexta mesa de packing, y el quinto muelle quedó solo como reserva de
 campaña.
+
+## 15. Grabar vídeo del modelo fotograma a fotograma
+
+Para un vídeo de presentación no se graba la pantalla: el propio modelo guarda la vista 3D con
+`viewtofile` cada `dt` segundos de simulación desde el `OnMessage` de un objeto auxiliar
+(cámara virtual), y el vídeo sale fluido aunque el ordenador no renderice en tiempo real. Método,
+scripts (`camara_video.py`, `actividad.py`, `montaje_video.py`) y detalles medidos de la
+interfaz en `references/video.md`.
